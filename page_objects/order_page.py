@@ -10,7 +10,7 @@ class OrderPage:
         self.driver = driver
 
     def open_main_page(self):
-        self.driver.get('https://seoserviceproviderindelhi.in.net/')
+        self.driver.get('https://qa-scooter.praktikum-services.ru/')
 
     def wait_for_load_main_page(self):
         WebDriverWait(self.driver, 3).until(expected_conditions.visibility_of_element_located(MainPage.order_button))
