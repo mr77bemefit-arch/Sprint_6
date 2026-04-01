@@ -5,10 +5,7 @@ from locators import *
 
 
 
-class MainPage:
-
-    def __init__(self, driver):
-        self.driver = driver
+class MainPage(BasePage):
 
     def open_main_page(self):
         self.driver.get('https://qa-scooter.praktikum-services.ru/')
