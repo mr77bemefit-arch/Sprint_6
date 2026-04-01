@@ -7,6 +7,7 @@ import allure
 from page_objects.main_page import MainPage
 from page_objects.order_page import OrderPage
 from locators import *
+from data import *
 
 
 class TestOrderScooter:

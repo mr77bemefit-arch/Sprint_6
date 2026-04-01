@@ -6,9 +6,6 @@ from locators import OrderPageLocators
 
 class OrderPage:
 
-    def __init__(self, driver):
-        self.driver = driver
-
     def open_main_page(self):
         self.driver.get('https://qa-scooter.praktikum-services.ru/')
 
