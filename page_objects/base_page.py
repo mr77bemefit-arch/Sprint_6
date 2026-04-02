@@ -6,6 +6,7 @@ from locators import *
 from data import url
 import allure
 
+
 class BasePage:
 
     @allure.step('Инициализация драйвера')   
