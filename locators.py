@@ -24,6 +24,7 @@ class MainPageLocators:
     big_order_button = [By.XPATH, "(//button[text()='Заказать'])[2]"]
     logo_yandex = [By.XPATH, './/img[@alt="Yandex"]']
     logo_scooter = [By.XPATH, './/img[@alt="Scooter"]']
+    dzen_page = [By.XPATH, '//div[text()="Установить Яндекс Браузер?"]']
 
 class OrderPageLocators:
     name_field = [By.XPATH, '//input[@placeholder="* Имя"]']

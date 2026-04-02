@@ -1,13 +1,27 @@
 from selenium import webdriver
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
-from locators import OrderPageLocators
+from page_objects.base_page import BasePage
+from locators import *
+from data import url
+import pytest
+import allure
 
 
-class OrderPage:
+class OrderPage(BasePage):
 
-    def open_main_page(self):
-        self.driver.get('https://qa-scooter.praktikum-services.ru/')
+    @allure.step('Открываем страницу')
+    def open(self):
+        self.open_page(url)
+        return self
+    
+    @allure.step('Кликаем на кнопку Заказать')
+    def click_order_point(self, order_button):
+        self._find_clickable_element(MainPageLocators.coockie_button).click()
+        self._find_clickable_element(order_button).click()
 
-    def wait_for_load_main_page(self):
-        WebDriverWait(self.driver, 3).until(expected_conditions.visibility_of_element_located(MainPage.order_button))
+    @allure.step('Проверяем наличие элемента {locator}')
+    def is_element_displayed(self, locator):
+        return self._is_element_present(locator)
+    
+    

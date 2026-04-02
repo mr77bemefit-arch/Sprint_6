@@ -10,8 +10,7 @@ from data import *
 
 
 class TestQuestionAboutMain:
-    
-    
+        
     @allure.title("Вопросы о важном")
     @pytest.mark.parametrize("question_id, answer_id, expected_text", test_data1)
     def test_question_about_main(self, main_page, question_id, answer_id, expected_text):

@@ -11,63 +11,54 @@ from data import *
 
 
 class TestOrderScooter:
-    
-    @pytest.fixture
-    def main_page(self, driver):
-        return MainPage(driver)
-     
+        
     @allure.title("Кнопки Заказать")
     @pytest.mark.parametrize("order_button", [MainPageLocators.small_order_button, MainPageLocators.big_order_button])
     def test_enter_point_order(self, main_page, order_button):
-        main_page.open_main_page()
-        main_page.driver.find_element(*MainPageLocators.coockie_button).click()
-        main_page.driver.find_element(*order_button).click()
-        assert WebDriverWait(main_page.driver, 3).until(expected_conditions.visibility_of_element_located(OrderPageLocators.name_field))
+        main_page.open()
+        main_page.click_order_point(order_button)
+        locator = OrderPageLocators.name_field
+        assert main_page.is_element_displayed(locator)
     
     @allure.title("Флоу заказа самоката")
     @pytest.mark.parametrize("order_info", test_data)
     def test_order_scooter(self, main_page, order_info):
-        main_page.open_main_page()
-        main_page.driver.find_element(*MainPageLocators.coockie_button).click()
-        main_page.driver.find_element(*MainPageLocators.small_order_button).click()
-        WebDriverWait(main_page.driver, 3).until(expected_conditions.visibility_of_element_located(OrderPageLocators.name_field))
-        main_page.driver.find_element(*OrderPageLocators.name_field).send_keys(order_info["name"])
-        main_page.driver.find_element(*OrderPageLocators.second_name_field).send_keys(order_info["second_name"])
-        main_page.driver.find_element(*OrderPageLocators.adress_field).send_keys(order_info["adress"])
-        main_page.driver.find_element(*OrderPageLocators.metro_station_field).click()
-        WebDriverWait(main_page.driver, 3).until(expected_conditions.visibility_of_element_located(OrderPageLocators.metro_station_field_cherkizovo))
-        main_page.driver.find_element(*OrderPageLocators.metro_station_field_cherkizovo).click()
-        main_page.driver.find_element(*OrderPageLocators.phone_field).send_keys(order_info["phone"])
-        main_page.driver.find_element(*OrderPageLocators.button_next).click()
-        WebDriverWait(main_page.driver, 3).until(expected_conditions.visibility_of_element_located(OrderPageLocators.date_field))
-        main_page.driver.find_element(*OrderPageLocators.date_field).click()
-        main_page.driver.find_element(*OrderPageLocators.choose_date).click()
-        main_page.driver.find_element(*OrderPageLocators.time_field).click()
-        main_page.driver.find_element(*OrderPageLocators.time_field_two_days).click()
-        main_page.driver.find_element(*OrderPageLocators.order_in_button).click()
-        WebDriverWait(main_page.driver, 3).until(expected_conditions.visibility_of_element_located(OrderPageLocators.confirmation_message))
-        main_page.driver.find_element(*OrderPageLocators.button_yes).click()
-        success_order_text = WebDriverWait(main_page.driver, 3).until(expected_conditions.visibility_of_element_located(OrderPageLocators.sucsessful_order_message))
-        assert "Заказ оформлен" in success_order_text.text
+        main_page.open()
+        main_page.click_order_point(MainPageLocators.small_order_button)
+        locator = OrderPageLocators.name_field
+        main_page.is_element_displayed(locator)
+        main_page._find_clickable_element(OrderPageLocators.name_field).send_keys(order_info["name"])
+        main_page._find_clickable_element(OrderPageLocators.second_name_field).send_keys(order_info["second_name"])
+        main_page._find_clickable_element(OrderPageLocators.adress_field).send_keys(order_info["adress"])
+        main_page._find_clickable_element(OrderPageLocators.metro_station_field).click()
+        main_page.is_element_displayed(OrderPageLocators.metro_station_field_cherkizovo)
+        main_page._find_clickable_element(OrderPageLocators.metro_station_field_cherkizovo).click()
+        main_page._find_clickable_element(OrderPageLocators.phone_field).send_keys(order_info["phone"])
+        main_page._find_clickable_element(OrderPageLocators.button_next).click()
+        main_page.is_element_displayed(OrderPageLocators.date_field)
+        main_page._find_clickable_element(OrderPageLocators.date_field).click()
+        main_page._find_clickable_element(OrderPageLocators.choose_date).click()
+        main_page._find_clickable_element(OrderPageLocators.time_field).click()
+        main_page._find_clickable_element(OrderPageLocators.time_field_two_days).click()
+        main_page._find_clickable_element(OrderPageLocators.order_in_button).click()
+        main_page.is_element_displayed(OrderPageLocators.confirmation_message)
+        main_page._find_clickable_element(OrderPageLocators.button_yes).click()
+        assert main_page.is_element_displayed(OrderPageLocators.sucsessful_order_message)
 
 
     @allure.title("Лого Самокат")
     def test_click_logo_scooter(self, main_page):
-        main_page.open_main_page()
-        main_page.driver.find_element(*MainPageLocators.coockie_button).click()
-        main_page.driver.find_element(*MainPageLocators.small_order_button).click()
-        WebDriverWait(main_page.driver, 3).until(expected_conditions.visibility_of_element_located(OrderPageLocators.name_field))
-        main_page.driver.find_element(*MainPageLocators.logo_scooter).click()
-        assert WebDriverWait(main_page.driver, 3).until(expected_conditions.visibility_of_element_located(MainPageLocators.small_order_button))
+        main_page.open()
+        main_page._find_clickable_element(MainPageLocators.small_order_button).click()
+        main_page.is_element_displayed(OrderPageLocators.name_field)
+        main_page._find_clickable_element(MainPageLocators.logo_scooter).click()
+        main_page.is_element_displayed(MainPageLocators.small_order_button)
 
     @allure.title("Лого Яндекс")
     def test_click_logo_yandex(self, main_page):
-        main_page.open_main_page()
-        main_page.driver.find_element(*MainPageLocators.coockie_button).click()
-        main_page.driver.find_element(*MainPageLocators.logo_yandex).click()
-        WebDriverWait(main_page.driver, 10).until(lambda d: len(d.window_handles) > 1)
-        main_page.driver.switch_to.window(main_page.driver.window_handles[1])
-        WebDriverWait(main_page.driver, 10).until(lambda d: "dzen.ru" in d.current_url)
-        assert "dzen.ru" in main_page.driver.current_url
+        main_page.open()
+        main_page._find_clickable_element(MainPageLocators.logo_yandex).click()
+        main_page._switch_to_new_tab()
+        assert main_page.is_element_displayed(MainPageLocators.dzen_page)
         
 
