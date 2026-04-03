@@ -1,9 +1,11 @@
 from selenium import webdriver
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.common.exceptions import TimeoutException
 from locators import *
 from data import url
+import pytest
 import allure
 
 
@@ -43,8 +45,13 @@ class BasePage:
         WebDriverWait(self._driver, timeout).until(lambda d: len(d.window_handles) > 1)
         self._driver.switch_to.window(self._driver.window_handles[1])
 
+    @allure.step('Скролл до элемента {locator}')
     def _scroll_to_element(self, locator):
-        #element = self._find_clickable_element(locator)
-        self._driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", locator)
-        #return element
-        #execute_script("arguments[0].scrollIntoView({block: 'center'});", order_button)
+        element = self._driver.find_element(*locator)
+        self._driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+        self._driver.execute_script("arguments[0].scrollIntoView();", element)
+        return element
+
+         
+
+    

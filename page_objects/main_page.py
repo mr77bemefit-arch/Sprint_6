@@ -27,6 +27,7 @@ class MainPage(BasePage):
         self._find_clickable_element(MainPageLocators.coockie_button).click()
         self._scroll_to_element(order_button)
         self._find_clickable_element(order_button).click()
+        return self
 
     @allure.step('Проверяем наличие элемента {locator}')
     def is_element_displayed(self, locator):

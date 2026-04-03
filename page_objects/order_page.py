@@ -15,11 +15,6 @@ class OrderPage(BasePage):
         self.open_page(url)
         return self
     
-    @allure.step('Кликаем на кнопку Заказать')
-    def click_order_point(self, order_button):
-        self._find_clickable_element(MainPageLocators.coockie_button).click()
-        self._find_clickable_element(order_button).click()
-
     @allure.step('Проверяем наличие элемента {locator}')
     def is_element_displayed(self, locator):
         return self._is_element_present(locator)
