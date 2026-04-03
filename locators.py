@@ -21,11 +21,18 @@ class MainPageLocators:
     answer_about_main_6 = [By.ID, 'accordion__panel-6']
     answer_about_main_7 = [By.ID, 'accordion__panel-7']
     small_order_button = [By.CLASS_NAME, 'Button_Button__ra12g']
-    #big_order_button = [By.XPATH, "//*[contains(@class, 'Button_UltraBig__UU3Lp')]"]
     big_order_button = (By.XPATH, "//button[contains(@class, 'Button_UltraBig__UU3Lp') and text()='Заказать']")
     logo_yandex = [By.XPATH, './/img[@alt="Yandex"]']
     logo_scooter = [By.XPATH, './/img[@alt="Scooter"]']
     dzen_page = [By.XPATH, '//div[text()="Установить Яндекс Браузер?"]']
+
+    @staticmethod
+    def question_locator(question_id):
+        return By.ID, question_id
+
+    @staticmethod
+    def answer_locator(answer_id):
+        return By.ID, answer_id
 
 class OrderPageLocators:
     name_field = [By.XPATH, '//input[@placeholder="* Имя"]']

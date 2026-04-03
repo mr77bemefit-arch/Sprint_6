@@ -14,8 +14,8 @@ class TestQuestionAboutMain:
     @allure.title("Вопросы о важном")
     @pytest.mark.parametrize("question_id, answer_id, expected_text", test_data1)
     def test_question_about_main(self, main_page, question_id, answer_id, expected_text):
-        question_loc = By.ID, question_id
-        answer_loc = By.ID, answer_id
+        question_loc = MainPageLocators.question_locator(question_id)
+        answer_loc = MainPageLocators.answer_locator(answer_id)
         main_page.open()
         answer_text = main_page.take_answer_text(question_loc, answer_loc)
         assert  answer_text == expected_text
