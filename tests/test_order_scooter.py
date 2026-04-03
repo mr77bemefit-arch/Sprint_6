@@ -16,6 +16,7 @@ class TestOrderScooter:
     @pytest.mark.parametrize("order_button", [MainPageLocators.small_order_button, MainPageLocators.big_order_button])
     def test_enter_point_order(self, main_page, order_button):
         main_page.open()
+        main_page.execute_script("arguments[0].scrollIntoView({block: 'center'});", order_button)
         main_page.click_order_point(order_button)
         locator = OrderPageLocators.name_field
         assert main_page.is_element_displayed(locator)

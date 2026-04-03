@@ -42,3 +42,9 @@ class BasePage:
     def _switch_to_new_tab(self, timeout=10):
         WebDriverWait(self._driver, timeout).until(lambda d: len(d.window_handles) > 1)
         self._driver.switch_to.window(self._driver.window_handles[1])
+
+    def _scroll_to_element(self, locator):
+        #element = self._find_clickable_element(locator)
+        self._driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", locator)
+        #return element
+        #execute_script("arguments[0].scrollIntoView({block: 'center'});", order_button)
