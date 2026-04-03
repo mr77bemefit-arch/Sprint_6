@@ -3,7 +3,7 @@ from selenium.webdriver.common.by import By
 
 
 class MainPageLocators:
-    coockie_button = [By.ID, 'rcc-confirm-button']
+    cookie_button = [By.ID, 'rcc-confirm-button']
     question_about_main_0 = [By.ID, 'accordion__heading-0']
     question_about_main_1 = [By.ID, 'accordion__heading-1']
     question_about_main_2 = [By.ID, 'accordion__heading-2']

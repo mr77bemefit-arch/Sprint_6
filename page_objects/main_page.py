@@ -17,14 +17,14 @@ class MainPage(BasePage):
     
     @allure.step('Получаем ответ на вопрос')
     def take_answer_text(self, question, answer):
-        self._find_clickable_element(MainPageLocators.coockie_button).click()
+        self._find_clickable_element(MainPageLocators.cookie_button).click()
         self._find_clickable_element(question).click()
         self._find_element(question)
         return self._find_element(answer).text
     
     @allure.step('Кликаем на кнопку Заказать')
     def click_order_point(self, order_button):
-        self._find_clickable_element(MainPageLocators.coockie_button).click()
+        self._find_clickable_element(MainPageLocators.cookie_button).click()
         self._scroll_to_element(order_button)
         self._find_clickable_element(order_button).click()
         return self
