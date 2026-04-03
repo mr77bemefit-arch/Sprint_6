@@ -37,7 +37,7 @@ class TestOrderScooter:
         main_page._find_clickable_element(OrderPageLocators.button_next).click()
         main_page.is_element_displayed(OrderPageLocators.date_field)
         main_page._find_clickable_element(OrderPageLocators.date_field).click()
-        main_page._find_clickable_element(OrderPageLocators.choose_date).click()
+        main_page._find_clickable_element(OrderPageLocators.choose_date_15).click()
         main_page._find_clickable_element(OrderPageLocators.time_field).click()
         main_page._find_clickable_element(OrderPageLocators.time_field_two_days).click()
         main_page._find_clickable_element(OrderPageLocators.order_in_button).click()

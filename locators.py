@@ -42,7 +42,7 @@ class OrderPageLocators:
     metro_station_field_cherkizovo = [By.XPATH, '//li[@data-value="2"]']
     phone_field = [By.XPATH, '//input[@placeholder="* Телефон: на него позвонит курьер"]']
     date_field = [By.XPATH, '//input[@placeholder="* Когда привезти самокат"]']
-    choose_date = [By.XPATH, '//div[@aria-label="Choose воскресенье, 5-е апреля 2026 г."]']
+    choose_date_15 = (By.XPATH, "//div[contains(@class, 'react-datepicker__day') and text()='15']")
     time_field = [By.XPATH, '//div[text()="* Срок аренды"]']
     time_field_two_days = [By.XPATH, '//div[text()="двое суток"]']
     color_black_field = [By.XPATH, '//label[@for="black"]']
